@@ -1,0 +1,24 @@
+{
+  "name": "jay-flutter-snippets",
+  "displayName": "Jay Flutter Snippets",
+  "description": "Personal Dart/Flutter snippets: Freezed, sealed classes, JSON, ViewModel/DI boilerplate",
+  "version": "0.0.3",
+  "publisher": "cleanwash",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cleanwash/snippets-extension_on_vscode-cursor-antigravity"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Snippets"],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "dart",
+        "path": "./snippets/dart.json"
+      }
+    ]
+  }
+}

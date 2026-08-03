@@ -1,0 +1,164 @@
+{
+  "Freezed dataclass (frf)": {
+    "prefix": "frf",
+    "body": [
+      "import 'package:freezed_annotation/freezed_annotation.dart';",
+      "",
+      "part '$TM_FILENAME_BASE.freezed.dart';",
+      "part '$TM_FILENAME_BASE.g.dart';",
+      "",
+      "@freezed",
+      "abstract class ${1:ClassName} with _\\$$1 {",
+      "  const factory $1({",
+      "    $0",
+      "  }) = _$1;",
+      "",
+      "  factory $1.fromJson(Map<String, Object?> json) => _\\$$1FromJson(json);",
+      "}"
+    ],
+    "description": "Freezed data class with named-param constructor + fromJson (선생님 dataclass 템플릿)"
+  },
+  "Plain Dart sealed class (sealed1)": {
+    "prefix": "sealed1",
+    "body": [
+      "sealed class ${1:Result}<T> {",
+      "  factory $1.success(T data) = Success;",
+      "  factory $1.error(String e) = Error;",
+      "}",
+      "",
+      "class Success<T> implements $1<T> {",
+      "  final T data;",
+      "  Success(this.data);",
+      "}",
+      "",
+      "class Error<T> implements $1<T> {",
+      "  final String e;",
+      "  Error(this.e);",
+      "}"
+    ],
+    "description": "Plain Dart sealed class + manual Success/Error implements (no freezed)"
+  },
+  "Freezed sealed class (sealed2)": {
+    "prefix": "sealed2",
+    "body": [
+      "import 'package:freezed_annotation/freezed_annotation.dart';",
+      "",
+      "part '$TM_FILENAME_BASE.freezed.dart';",
+      "",
+      "@freezed",
+      "sealed class ${1:Result}<T> with _\\$$1<T> {",
+      "  const factory $1.success(T data) = Success;",
+      "  const factory $1.error(String e) = Error;",
+      "}"
+    ],
+    "description": "Freezed sealed class with Success/Error variants"
+  },
+  "JSON serializable class": {
+    "prefix": "json",
+    "body": [
+      "import 'package:json_annotation/json_annotation.dart';",
+      "",
+      "part '$TM_FILENAME_BASE.g.dart';",
+      "",
+      "@JsonSerializable(explicitToJson: true)",
+      "class ${1:ClassName} {",
+      "  $0",
+      "",
+      "  $1();",
+      "",
+      "  factory $1.fromJson(Map<String, dynamic> json) => _\\$$1FromJson(json);",
+      "",
+      "  Map<String, dynamic> toJson() => _\\$$1ToJson(this);",
+      "}"
+    ],
+    "description": "JsonSerializable class scaffold (json_annotation)"
+  },
+  "fromJson / toJson only": {
+    "prefix": "fromjson",
+    "body": [
+      "factory ${1:ClassName}.fromJson(Map<String, dynamic> json) => _\\$$1FromJson(json);",
+      "",
+      "Map<String, dynamic> toJson() => _\\$$1ToJson(this);"
+    ],
+    "description": "Just the fromJson/toJson pair for an existing JsonSerializable class"
+  },
+  "switch on sealed Result": {
+    "prefix": "when",
+    "body": [
+      "switch (${1:result}) {",
+      "  case Success(:final data):",
+      "    $2",
+      "  case Error(:final e):",
+      "    $0",
+      "}"
+    ],
+    "description": "Exhaustive switch over a sealed Result<T> (Dart 3 pattern matching)"
+  },
+  "Scaffold boilerplate": {
+    "prefix": "scaffold",
+    "body": [
+      "Scaffold(",
+      "  appBar: AppBar(",
+      "    title: const Text('${1:title}'),",
+      "  ),",
+      "  body: ${2:Container()},",
+      ");"
+    ],
+    "description": "Basic Scaffold with AppBar + body"
+  },
+  "ViewModel state field": {
+    "prefix": "vmstate",
+    "body": [
+      "${1:StateName} _state = const $1();",
+      "",
+      "$1 get state => _state;"
+    ],
+    "description": "Private mutable state field + public getter, for a ChangeNotifier ViewModel"
+  },
+  "StreamController (single-subscription)": {
+    "prefix": "stream1",
+    "body": [
+      "final _eventController = StreamController<${1:Type}>();",
+      "",
+      "Stream<$1> get eventStream => _eventController.stream;"
+    ],
+    "description": "Single-subscription StreamController + exposed Stream getter"
+  },
+  "StreamController (broadcast)": {
+    "prefix": "stream2",
+    "body": [
+      "final _eventController = StreamController<${1:Type}>.broadcast();",
+      "",
+      "Stream<$1> get eventStream => _eventController.stream;"
+    ],
+    "description": "Broadcast StreamController + exposed Stream getter"
+  },
+  "ChangeNotifierProvider wiring": {
+    "prefix": "cnp",
+    "body": [
+      "ChangeNotifierProvider(",
+      "  create: (_) => ${1:Name}ViewModel(),",
+      "  child: $1Screen(),",
+      ")"
+    ],
+    "description": "ChangeNotifierProvider wrapping a ViewModel + Screen (Provider pattern)"
+  },
+  "get_it/injectable DI setup": {
+    "prefix": "disetup",
+    "body": [
+      "import 'package:get_it/get_it.dart';",
+      "import 'package:injectable/injectable.dart';",
+      "",
+      "import '$TM_FILENAME_BASE.config.dart';",
+      "",
+      "final getIt = GetIt.instance;",
+      "",
+      "const dev = Environment('dev');",
+      "const prod = Environment('prod');",
+      "",
+      "@InjectableInit()",
+      "void configureDependencies() => getIt.init(environment: Environment.dev);"
+    ],
+    "description": "get_it + injectable DI bootstrap file"
+  }
+}
