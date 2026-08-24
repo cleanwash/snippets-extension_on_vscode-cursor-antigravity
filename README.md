@@ -45,6 +45,31 @@ VS Code, Cursor, Antigravity 등 VS Code 기반 에디터에서 동일하게 동
 |---|---|
 | `disetup` | `get_it` + `injectable` DI 부트스트랩 파일 |
 
+## 생성자 자동완성 (`cons`)
+
+클래스 본문 안, `final` 필드 선언 아래에서 `cons`를 입력하면 커서 위쪽의 `final` 필드들을 스캔해서 `const ClassName({...})` 생성자를 만들어주는 자동완성 제안이 뜹니다. `super.key` + 필드별 `required this.field`가 전부 named/required로 생성됩니다.
+
+```dart
+class BigButton extends StatefulWidget {
+  final String text;
+  final void Function() onPressed;
+
+  cons  // <- 여기서 입력하고 제안 수락
+}
+```
+
+위 코드는 아래처럼 확장됩니다:
+
+```dart
+  const BigButton({
+    super.key,
+    required this.text,
+    required this.onPressed,
+  });
+```
+
+초기값이 있는 필드(`final _controller = TextEditingController();`)는 생성자 파라미터가 아닌 경우가 많아서 의도적으로 건너뜁니다. 위 스니펫들과 달리 이 기능은 정적 스니펫이 아니라 실제 익스텐션 코드(`extension.js`)로 동작합니다 — 자동완성 시점에 클래스의 `final` 필드를 실제로 스캔합니다.
+
 ## 사용 예시
 
 `test.dart` 파일에서 `frf` 입력 → Tab:

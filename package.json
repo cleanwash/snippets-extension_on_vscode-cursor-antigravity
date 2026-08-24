@@ -1,8 +1,8 @@
 {
   "name": "jay-flutter-snippets",
   "displayName": "Jay Flutter Snippets",
-  "description": "Personal Dart/Flutter snippets: Freezed, sealed classes, JSON, ViewModel/DI boilerplate",
-  "version": "0.0.3",
+  "description": "Personal Freezed / sealed-class Dart snippets (frf, sealed1, sealed2) + auto constructor generator (cons)",
+  "version": "0.0.4",
   "publisher": "cleanwash",
   "license": "MIT",
   "repository": {
@@ -13,6 +13,8 @@
     "vscode": "^1.80.0"
   },
   "categories": ["Snippets"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:dart"],
   "contributes": {
     "snippets": [
       {
